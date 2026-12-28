@@ -1,5 +1,7 @@
 """Tests for pytest_notebook.notebook."""
 
+import pytest
+
 from pytest_notebook.notebook import (
     META_KEY,
     MetadataConfig,
@@ -112,7 +114,8 @@ def test_regex_replace_nb_source():
     }
 
 
-def test_regex_replace_nb_segment_boundaries():
+@pytest.mark.parametrize("path", ["/cells/1", "/cells/1/"])
+def test_regex_replace_nb_segment_boundaries(path):
     """Test that paths only replace on full segment boundaries.
 
     e.g. '/cells/1' should not also replace in '/cells/11'.
@@ -124,7 +127,7 @@ def test_regex_replace_nb_segment_boundaries():
             for i in range(12)
         ]
     )
-    new_notebook = regex_replace_nb(notebook, [("/cells/1", "cell", "replaced")])
+    new_notebook = regex_replace_nb(notebook, [(path, "cell", "replaced")])
     assert new_notebook.cells[1].source == "replaced1"
     assert new_notebook.cells[11].source == "cell11"
 

@@ -118,6 +118,12 @@ def star_path(path):
     return path
 
 
+def matches_path(path: str, prefix: str) -> bool:
+    """Match a path or its descendants, allowing an optional trailing slash."""
+    prefix = prefix.removesuffix("/")
+    return path == prefix or path.startswith(prefix + "/")
+
+
 def filter_diff(
     diff: list[DiffEntry], remove_paths: list[str], path: str = ""
 ) -> list[DiffEntry]:
@@ -142,7 +148,7 @@ def filter_diff(
             new_path = join_path(path_elements[:i] + star_path(path_elements[i:]))
             # match only on full path-segment boundaries,
             # so that e.g. '/cells/1' does not also match '/cells/11'
-            if any(new_path == p or new_path.startswith(p + "/") for p in remove_paths):
+            if any(matches_path(new_path, p) for p in remove_paths):
                 return None
 
         new_diff = copy.deepcopy(diff)
