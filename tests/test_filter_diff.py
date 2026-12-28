@@ -1,6 +1,8 @@
 import json
 import os
 
+import pytest
+
 from pytest_notebook.diffing import filter_diff
 
 PATH = os.path.dirname(os.path.realpath(__file__))
@@ -49,8 +51,9 @@ def test_filter_diff_segment_boundaries():
     ]
 
 
-def test_filter_diff_outputs():
-    diff = filter_diff(get_test_diff(), ["/cells/*/outputs"])
+@pytest.mark.parametrize("path", ["/cells/*/outputs", "/cells/*/outputs/"])
+def test_filter_diff_outputs(path):
+    diff = filter_diff(get_test_diff(), [path])
     assert diff == [
         {
             "diff": [

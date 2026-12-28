@@ -15,7 +15,7 @@ import nbformat
 from nbformat import NotebookNode
 
 from pytest_notebook import resources
-from pytest_notebook.diffing import join_path, star_path
+from pytest_notebook.diffing import join_path, matches_path, star_path
 from pytest_notebook.utils import autodoc
 
 DEFAULT_NB_VERSION = 4
@@ -108,9 +108,7 @@ def regex_replace_nb(
         for path_str, regex, replace in replacements:
             # match only on full path-segment boundaries,
             # so that e.g. '/cells/1' does not also match '/cells/11'
-            if not any(
-                p == path_str or p.startswith(path_str + "/") for p in compare_paths
-            ):
+            if not any(matches_path(p, path_str) for p in compare_paths):
                 continue
 
             nb_element = new_notebook

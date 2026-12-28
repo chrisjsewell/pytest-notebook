@@ -104,6 +104,9 @@ nb_diff_ignore =
 ***
 ```
 
+A trailing slash is optional in ignore and replacement paths.
+For example, `/cells/*/outputs/` and `/cells/*/outputs` both match the outputs of every cell.
+
 Wildcard `*` can also be used, in place of indices,
 to apply to all indices in the list.
 
