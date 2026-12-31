@@ -58,6 +58,14 @@
         "skip_reason": {
             "description": "reason for skipping testing of this notebook",
             "type": "string"
+        },
+        "xfail": {
+            "description": "mark this notebook as expected to fail",
+            "type": "boolean"
+        },
+        "xfail_reason": {
+            "description": "reason this notebook is expected to fail",
+            "type": "string"
         }
     }
 }

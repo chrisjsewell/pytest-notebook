@@ -234,6 +234,18 @@ notebook4.cells[0].metadata["tags"] = ["raises-exception"]
 ***
 ```
 
+## Expected Failures
+
+To keep running a notebook with a known failure, set `xfail` in its notebook metadata.
+
+```python
+notebook.metadata["nbreg"] = {"xfail": True, "xfail_reason": "Known output mismatch"}
+```
+
+With `--nb-test-files`, pytest reports an expected failure as XFAIL and an
+unexpected pass as XPASS by default. Use `-rxX` to show the reasons.
+If `skip` is also set, the notebook is skipped.
+
 ## Skipping Notebooks
 
 +++
