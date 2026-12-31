@@ -409,6 +409,8 @@ class JupyterNbTest(pytest.Item):
         _, nb_config = load_notebook_with_config(str(self.path))
         if nb_config.skip:
             self.add_marker(pytest.mark.skip(reason=nb_config.skip_reason))
+        elif nb_config.xfail:
+            self.add_marker(pytest.mark.xfail(reason=nb_config.xfail_reason))
 
     def runtest(self):
         """Run the test."""

@@ -229,6 +229,16 @@ class MetadataConfig:
         (),
         metadata={"help": "Normalizers to apply to both notebooks before diffing."},
     )
+    xfail: bool = attr.ib(
+        False,
+        validator=instance_of(bool),
+        metadata={"help": "Mark this notebook as expected to fail."},
+    )
+    xfail_reason: str = attr.ib(
+        "",
+        validator=instance_of(str),
+        metadata={"help": "Reason this notebook is expected to fail."},
+    )
 
     @diff_normalize.validator
     def _validate_diff_normalize(self, attribute, values):
@@ -266,6 +276,8 @@ def config_from_metadata(nb: NotebookNode) -> dict:
         nb_metadata.get("skip", False),
         nb_metadata.get("skip_reason", ""),
         diff_normalize=tuple(nb_metadata.get("diff_normalize", [])),
+        xfail=nb_metadata.get("xfail", False),
+        xfail_reason=nb_metadata.get("xfail_reason", ""),
     )
 
 

@@ -39,6 +39,28 @@ def test_setup_with_skip_meta(testdir):
     )
 
 
+def test_xfail_metadata(testdir, monkeypatch):
+    from pytest_notebook.plugin import NBRegressionFixture
+
+    def check(self, path):
+        if path.endswith("broken.ipynb"):
+            raise AssertionError("output mismatch")
+
+    monkeypatch.setattr(NBRegressionFixture, "check", check)
+    metadata = {"nbreg": {"xfail": True, "xfail_reason": "Known issue"}}
+    for name in ["broken", "fixed"]:
+        notebook = nbformat.v4.new_notebook(metadata=metadata)
+        nbformat.write(notebook, f"{name}.ipynb")
+    notebook.metadata["nbreg"]["skip"] = True
+    nbformat.write(notebook, "skipped.ipynb")
+
+    result = testdir.runpytest("--nb-test-files", "-rxX")
+    result.assert_outcomes(xfailed=1, xpassed=1, skipped=1)
+    result.stdout.fnmatch_lines(
+        ["*XFAIL*broken*Known issue*", "*XPASS*fixed*Known issue*"]
+    )
+
+
 def test_run_fail(testdir):
     copy_nb_to_tempdir("different_outputs_altered.ipynb")
     result = testdir.runpytest(
